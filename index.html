@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Invitation Loop — Century Golf Partners People Strategy</title>
+<style>
+:root{
+  --green:#024734; --green2:#0B6B4F; --green3:#4E8C74; --green4:#7FA396;
+  --cream:#FAF4DC; --cream2:#F4EDD4; --paper:#FFFEFA;
+  --ink:#1B2621; --muted:#5F6B64; --line:#DED5B8; --line2:#E9E2CB;
+  --gold:#B08A2E; --amber:#9A6A00; --red:#A32020;
+  --t:#D99A28; --r:#B4553A; --e:#0B6B4F; --i:#8A3A66;
+  --sea:#1E6E8C; --alu:#7A4A86;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(2,71,52,.97);backdrop-filter:blur(6px);
+  border-bottom:2px solid #F4D98B}
+.navin{max-width:1220px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;
+  overflow-x:auto;scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
+.navbrand{color:#F4D98B;font-weight:800;font-size:13px;letter-spacing:.1em;white-space:nowrap;
+  padding:12px 18px 12px 0;border-right:1px solid rgba(255,255,255,.2);margin-right:12px}
+nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:12.5px;font-weight:600;
+  padding:12px 11px;white-space:nowrap;border-bottom:3px solid transparent;transition:.15s}
+nav a:hover{color:#fff;border-bottom-color:#F4D98B}
+
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- header ---------- */
+header.top{padding:56px 0 30px;border-bottom:3px solid var(--green);margin-bottom:40px}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--green);font-weight:800}
+h1{font-size:64px;line-height:1;margin:14px 0 10px;color:var(--green);font-weight:800;letter-spacing:-.025em}
+.sub{font-size:19px;color:var(--muted);max-width:780px;margin:0}
+.meta{margin-top:18px;font-size:12px;color:var(--muted);letter-spacing:.03em}
+
+h2{font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--green);
+  font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:13px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.lede{font-size:14.5px;color:var(--muted);margin:0 0 22px;max-width:860px}
+section{margin-bottom:64px;scroll-margin-top:60px}
+
+/* ---------- core ---------- */
+.core{background:var(--green);color:#fff;border-radius:16px;padding:34px 38px;margin-bottom:56px}
+.core p{margin:0;font-size:21px;line-height:1.48;max-width:940px}
+.core p+p{margin-top:14px;font-size:15px;opacity:.86}
+.core b{color:#F4D98B}
+
+/* ---------- mirror ---------- */
+.mirror{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.mirror th{background:var(--green);color:#fff;text-align:left;padding:12px 16px;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.mirror th:first-child{width:48px;text-align:center}
+.mirror td{padding:11px 16px;border-top:1px solid var(--line2);vertical-align:top}
+.mirror td:first-child{text-align:center;font-weight:800;color:var(--green);width:48px}
+.mirror tr:nth-child(even) td{background:#F7F9F7}
+.mirror .new{color:var(--green);font-weight:700}
+.mirror .tag{display:inline-block;background:#E7EFEA;color:var(--green);border-radius:4px;
+  padding:1px 6px;font-size:10px;font-weight:800;letter-spacing:.06em;margin-left:6px;vertical-align:1px}
+
+/* ---------- layers ---------- */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layer{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);
+  border-radius:12px;padding:22px}
+.layer .tag{font-size:10px;letter-spacing:.18em;color:var(--green3);font-weight:800}
+.layer h3{margin:8px 0 3px;font-size:21px;color:var(--green);font-weight:800;letter-spacing:-.01em}
+.layer .q{font-size:13px;font-style:italic;color:var(--muted);margin:0 0 13px}
+.layer ul{margin:0;padding-left:16px;font-size:13px}
+.layer li{margin-bottom:4px}
+
+/* ---------- journey ---------- */
+.arc{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin-bottom:12px}
+.archead{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.arcname{font-size:17px;font-weight:800;letter-spacing:.06em}
+.arcsub{font-size:12.5px;font-style:italic;color:var(--muted)}
+.arcreq{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);
+  background:var(--cream2);border-radius:99px;padding:3px 11px}
+.stages{display:flex;gap:8px;flex-wrap:wrap}
+.stage{flex:1 1 130px;min-width:120px;border-radius:9px;padding:9px 11px;color:#fff;
+  font-size:12px;font-weight:700;line-height:1.3;position:relative}
+.stage span{display:block;font-size:9.5px;font-weight:800;opacity:.72;letter-spacing:.1em;margin-bottom:3px}
+.stage.hl{outline:2.5px solid #F4D98B;outline-offset:1px}
+
+.side{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.sidebox{border-radius:12px;padding:18px 20px;border:2px dashed}
+.sidebox h4{margin:0 0 3px;font-size:15px;font-weight:800;letter-spacing:.04em}
+.sidebox .s{font-size:12px;font-style:italic;color:var(--muted);margin:0 0 12px}
+.sidebox .chain{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sidebox .chain div{background:#fff;border:1px solid var(--line);border-radius:7px;
+  padding:6px 9px;font-size:11.5px;font-weight:700;flex:1 1 auto;text-align:center}
+.sidebox p.out{margin:0;font-size:12px;font-weight:700}
+
+/* ---------- fundamentals ---------- */
+.funds{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fund{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);
+  border-radius:0 10px 10px 0;padding:13px 16px;display:flex;gap:13px;align-items:flex-start}
+.fund .n{font-size:22px;font-weight:800;color:var(--green);line-height:1;min-width:26px}
+.fund h4{margin:0 0 3px;font-size:14.5px;font-weight:800}
+.fund p{margin:0;font-size:12px;color:var(--muted)}
+.fund.new{border-left-color:var(--gold);background:#FDFBF2}
+.fund.new .n{color:var(--gold)}
+
+/* ---------- ladder ---------- */
+.ladder{display:grid;gap:9px}
+.rung{display:grid;grid-template-columns:104px 1fr 1fr;background:var(--paper);
+  border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.rung .lvl{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 8px}
+.rung .lvl b{font-size:25px;line-height:1;font-weight:800}
+.rung .lvl span{font-size:9px;letter-spacing:.13em;margin-top:5px;opacity:.8;text-align:center}
+.rung .body{padding:15px 19px;border-right:1px solid var(--line2)}
+.rung .body h4{margin:0 0 4px;font-size:14.5px;color:var(--green);font-weight:800}
+.rung .body p{margin:0;font-size:12.5px;color:var(--muted)}
+.rung .unlock{padding:15px 19px;background:#F6F9F7}
+.rung .unlock .k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green3);
+  font-weight:800;margin-bottom:4px}
+.rung .unlock p{margin:0;font-size:12.5px;font-weight:600}
+.rung.floor{border-color:var(--green);border-width:2px}
+.rung.floor .unlock{background:#E7EFEA}
+
+/* ---------- certified ---------- */
+.floorrule{background:var(--green);color:#fff;border-radius:14px;padding:26px 32px;margin-bottom:20px}
+.floorrule .k{font-size:10.5px;letter-spacing:.2em;font-weight:800;color:#F4D98B;margin-bottom:9px}
+.floorrule p{margin:0;font-size:20px;font-weight:700;line-height:1.4}
+.floorrule p.n{margin-top:11px;font-size:14px;font-weight:400;opacity:.87}
+
+.conds{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.cond{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);
+  border-radius:10px;padding:15px 13px}
+.cond .n{font-size:22px;font-weight:800;color:var(--green);line-height:1}
+.cond h4{margin:6px 0 5px;font-size:13.5px;font-weight:800}
+.cond p{margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.cond .who{font-size:10px;font-weight:800;color:var(--green3);letter-spacing:.05em}
+
+.crit{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);
+  border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:12.5px;margin-top:18px}
+.crit th{background:var(--green2);color:#fff;text-align:left;padding:10px 15px;font-size:10.5px;
+  letter-spacing:.11em;text-transform:uppercase;font-weight:800}
+.crit td{padding:10px 15px;border-top:1px solid var(--line2)}
+.crit td:nth-child(2){text-align:center;font-weight:800;color:var(--green);white-space:nowrap}
+.crit tr:nth-child(even) td{background:#F7F9F7}
+
+/* ---------- award ---------- */
+.award{background:var(--paper);border:2px solid var(--green);border-radius:14px;padding:24px 28px}
+.award h3{margin:0 0 5px;font-size:22px;color:var(--green);font-weight:800}
+.award .s{margin:0 0 18px;font-size:13.5px;color:var(--muted)}
+.wt{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:18px}
+.wt div{background:var(--cream2);border-radius:9px;padding:11px 10px;text-align:center}
+.wt .p{font-size:20px;font-weight:800;color:var(--green);line-height:1}
+.wt .l{font-size:10.5px;font-weight:700;margin-top:4px;line-height:1.25}
+.award ul{margin:0;padding-left:18px;font-size:13px}
+.award li{margin-bottom:5px}
+
+/* ---------- measurement ---------- */
+.tiers{display:grid;gap:9px}
+.tier{display:grid;grid-template-columns:128px 1fr 200px;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tier .t{background:#F6F9F7;padding:13px 15px;font-size:11px;letter-spacing:.13em;font-weight:800;
+  color:var(--green);display:flex;align-items:center;border-right:1px solid var(--line2)}
+.tier .d{padding:13px 17px;font-size:12.5px;color:var(--muted)}
+.tier .d b{color:var(--ink)}
+.tier .c{padding:13px 15px;font-size:11.5px;color:var(--green3);font-weight:700;
+  border-left:1px solid var(--line2);display:flex;align-items:center}
+
+/* ---------- standards ---------- */
+.std{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stdcard{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:17px}
+.stdcard .alt{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--green3)}
+.stdcard h4{margin:7px 0 8px;font-size:14.5px;color:var(--green);font-weight:800;line-height:1.25}
+.stdcard p{margin:0;font-size:12px;color:var(--muted)}
+.chain2{text-align:center;font-size:13.5px;margin-top:16px;background:var(--paper);
+  border-left:4px solid var(--green);padding:14px 20px;border-radius:0 10px 10px 0}
+
+/* ---------- status ---------- */
+.status{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.sbox h4{margin:0 0 12px;font-size:14px;font-weight:800;letter-spacing:.06em}
+.sbox ul{margin:0;padding-left:17px;font-size:12.5px}
+.sbox li{margin-bottom:6px}
+.sbox.done{border-top:4px solid var(--green2)}
+.sbox.done h4{color:var(--green2)}
+.sbox.open{border-top:4px solid var(--amber)}
+.sbox.open h4{color:var(--amber)}
+
+.callout{background:var(--paper);border-left:5px solid var(--green);border-radius:0 12px 12px 0;
+  padding:18px 22px;margin-top:18px}
+.callout .h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  color:var(--green);margin-bottom:7px}
+.callout p{margin:0 0 7px;font-size:13.5px}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left-color:var(--amber);background:#FDFAF0}
+.callout.warn .h{color:var(--amber)}
+
+footer{border-top:1px solid var(--line);padding-top:20px;font-size:11.5px;color:var(--muted);
+  letter-spacing:.04em;text-align:center}
+
+@media (max-width:1000px){
+  .layers,.std,.conds,.wt,.funds,.side,.status{grid-template-columns:1fr}
+  .rung,.tier{grid-template-columns:1fr}
+  .rung .body{border-right:none;border-bottom:1px solid var(--line2)}
+  h1{font-size:40px}
+}
+@media print{
+  nav{display:none}
+  body{background:#fff}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="navin">
+  <div class="navbrand">THE INVITATION LOOP</div>
+  <a href="#mirror">The Mirror</a>
+  <a href="#layers">Three Layers</a>
+  <a href="#journey">The Journey</a>
+  <a href="#fundamentals">10 Fundamentals</a>
+  <a href="#ladder">101–401</a>
+  <a href="#certified">Century Certified</a>
+  <a href="#award">The Award</a>
+  <a href="#measure">Measurement</a>
+  <a href="#standards">Standards</a>
+  <a href="#status">Where We Are</a>
+</div></nav>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">Century Golf Partners · People Strategy</div>
+  <h1>The Invitation Loop</h1>
+  <p class="sub">One system for Team Member by Invitation, the team member journey, and Century Certified — built as the mirror image of the membership culture we already run.</p>
+  <div class="meta">V2.0 · August 2026 &nbsp;·&nbsp; Owner: Jim Creighton &nbsp;·&nbsp; Executive Sponsor: Ken Hultz &nbsp;·&nbsp; Draft for working-group review</div>
+</header>
+
+<div class="core">
+  <p>A team member at a Century club is not hired. They are <b>invited</b> — and a good invitation is answered with another invitation.</p>
+  <p>We already know how to do this. We do it with Members every day: a friend invites a friend, an Ambassador adopts them, they are recognised by name, they come to feel it is <i>their</i> club, and eventually they invite someone themselves. This system is that same culture, turned to face our own people.</p>
+</div>
+
+<!-- ================= MIRROR ================= -->
+<section id="mirror">
+  <h2>The mirror</h2>
+  <p class="lede">Ten Team Member Core Fundamentals, built one-for-one against the Private Club “Core Fundamentals” of Membership. A club should be able to lay both side by side and see the same culture pointed in two directions.</p>
+  <table class="mirror">
+    <thead><tr><th>#</th><th>Private Club — Membership</th><th>Century Golf — Team Member</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Friends Inviting Friends environment</td><td>Team Members Inviting Team Members environment</td></tr>
+      <tr><td>2</td><td>Enrollment Process</td><td>Hiring &amp; Invitation Process</td></tr>
+      <tr><td>3</td><td>Sponsorship Culture</td><td>Sponsorship Culture <span class="tag">SPONSOR TRACK</span></td></tr>
+      <tr><td>4</td><td>Operational Excellence</td><td>Operational Excellence</td></tr>
+      <tr><td>5</td><td>Retention via a Recognition plan</td><td>Retention via a Recognition plan</td></tr>
+      <tr><td>6</td><td>Effective Board of Governors</td><td class="new">Club Leadership Team <b>+ Team Member Council</b> <span class="tag">NEW</span></td></tr>
+      <tr><td>7</td><td>Effective Ambassador Committee</td><td>Team Member Ambassador Committee</td></tr>
+      <tr><td>8</td><td>Partnership Strategies</td><td class="new">Growth &amp; Development Partnership <span class="tag">CAREER</span></td></tr>
+      <tr><td>9</td><td>Pricing &amp; Value Creation</td><td class="new">Pay, Benefits, <b>Scheduling</b> &amp; Value Creation</td></tr>
+      <tr><td>10</td><td>Community partnership</td><td>Employer of Choice in each Community</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <div class="h">Where the mirror deliberately breaks</div>
+    <p><b>The Board of Governors is elected by and accountable to Members.</b> A Club Leadership Team is management — it cannot be its own counterweight. So Fundamental 6 carries a <b>Team Member Council</b>: nominated frontline representatives from every department, meeting with the GM on an agenda they set, where every item raised gets an answer. It is the mechanism behind the survey question <i>“my ideas and suggestions are genuinely listened to.”</i></p>
+    <p><b>Members do not develop, and they do not leave for the summer.</b> So the team member system adds a Growth Conversation to the journey, a Seasonal Loop, and an Alumni track — none of which have a membership equivalent.</p>
+  </div>
+</section>
+
+<!-- ================= LAYERS ================= -->
+<section id="layers">
+  <h2>Three layers</h2>
+  <p class="lede">Each answers a different question, has a different owner, and is measured differently. Confusing them is what makes people-work feel like a pile of initiatives.</p>
+  <div class="layers">
+    <div class="layer">
+      <div class="tag">LAYER 1</div><h3>The Invitation</h3>
+      <p class="q">Who do we invite in, and what does accepting mean?</p>
+      <ul>
+        <li>Five principles of invitation culture</li>
+        <li>Hiring for mindset, not just skill</li>
+        <li>The Sponsor referral track</li>
+        <li>Sponsor protection rule — never accountable for the person they invited</li>
+      </ul>
+    </div>
+    <div class="layer">
+      <div class="tag">LAYER 2</div><h3>The Journey</h3>
+      <p class="q">What actually happens to a team member here?</p>
+      <ul>
+        <li>21 stages in four arcs</li>
+        <li>The Seasonal Loop — they come back</li>
+        <li>The Alumni track — they go on and do well</li>
+        <li>The 7 / 30 / 60 / 90 check-in spine</li>
+      </ul>
+    </div>
+    <div class="layer">
+      <div class="tag">LAYER 3</div><h3>The Standard</h3>
+      <p class="q">How good is the leadership behind it, and how do we know?</p>
+      <ul>
+        <li>Ten Core Fundamentals on the 101–401 ladder</li>
+        <li>Scored twice — Leadership and Council</li>
+        <li>Century Certified, five conditions</li>
+        <li>Best Place to Work, awarded annually</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey">
+  <h2>The journey — 21 stages, four arcs</h2>
+  <p class="lede">Built against the Member Journey Map, arc for arc. Stage 21 returns to stage 1 — that return is the only stage the system cannot fake.</p>
+
+  <div class="arc" style="border-top:4px solid var(--t)">
+    <div class="archead">
+      <div class="arcname" style="color:var(--t)">TRANSACTIONAL</div>
+      <div class="arcsub">The promise is made</div>
+      <div class="arcreq">requires Level 101 · Professional Foundations</div>
+    </div>
+    <div class="stages">
+      <div class="stage" style="background:var(--t)"><span>01</span>Friend Invited</div>
+      <div class="stage" style="background:var(--t)"><span>02</span>Interview</div>
+      <div class="stage" style="background:var(--t)"><span>03</span>Invitation Issued</div>
+      <div class="stage" style="background:var(--t)"><span>04</span>Invitation Accepted</div>
+      <div class="stage" style="background:var(--t)"><span>05</span>Enrollment</div>
+    </div>
+  </div>
+
+  <div class="arc" style="border-top:4px solid var(--r)">
+    <div class="archead">
+      <div class="arcname" style="color:var(--r)">RELATIONAL</div>
+      <div class="arcsub">The promise is met by people</div>
+      <div class="arcreq">requires Level 201 · Leadership Experience</div>
+    </div>
+    <div class="stages">
+      <div class="stage" style="background:var(--r)"><span>06</span>Team Member Profile</div>
+      <div class="stage" style="background:var(--r)"><span>07</span>Best 1st Day <i>(Code Yellow)</i></div>
+      <div class="stage" style="background:var(--r)"><span>08</span>Connection with Ambassador</div>
+      <div class="stage" style="background:var(--r)"><span>09</span>Connection with Dept &amp; Club</div>
+      <div class="stage" style="background:var(--r)"><span>10</span>Culture &amp; Dept Training</div>
+      <div class="stage" style="background:var(--r)"><span>11</span>Name Recognition</div>
+      <div class="stage hl" style="background:var(--r)"><span>12</span>First Solo Shift</div>
+    </div>
+  </div>
+
+  <div class="arc" style="border-top:4px solid var(--e)">
+    <div class="archead">
+      <div class="arcname" style="color:var(--e)">EMOTIONAL</div>
+      <div class="arcsub">The promise is felt</div>
+      <div class="arcreq">requires Level 301 · Engagement &amp; Growth</div>
+    </div>
+    <div class="stages">
+      <div class="stage" style="background:var(--e)"><span>13</span>Personal Pleasant Surprises</div>
+      <div class="stage" style="background:var(--e)"><span>14</span>Thank You for Being a Team Member</div>
+      <div class="stage hl" style="background:var(--e)"><span>15</span>Caught Being Great</div>
+      <div class="stage hl" style="background:var(--e)"><span>16</span>Growth Conversation</div>
+      <div class="stage" style="background:var(--e)"><span>17</span>Sponsor Recognition &amp; Celebration</div>
+      <div class="stage" style="background:var(--e)"><span>18</span>Team Member Pride</div>
+    </div>
+  </div>
+
+  <div class="arc" style="border-top:4px solid var(--i)">
+    <div class="archead">
+      <div class="arcname" style="color:var(--i)">INSPIRATIONAL</div>
+      <div class="arcsub">The promise is returned</div>
+      <div class="arcreq">Level 401 · the loop closes without a GM pushing it</div>
+    </div>
+    <div class="stages">
+      <div class="stage" style="background:var(--i)"><span>19</span>3rd Party Endorsement</div>
+      <div class="stage" style="background:var(--i)"><span>20</span>My Club</div>
+      <div class="stage hl" style="background:var(--i)"><span>21</span>Invite a Friend → back to 01</div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="sidebox" style="border-color:var(--sea);background:#F1F7FA">
+      <h4 style="color:var(--sea)">THE SEASONAL LOOP</h4>
+      <p class="s">They leave for the season and they come back</p>
+      <div class="chain">
+        <div>Last Shift of the Season</div><div>Stay in Touch</div><div>The Return List</div><div>Invited Back</div>
+      </div>
+      <p class="out" style="color:var(--sea)">→ re-enters at the RELATIONAL arc. Not sold, enrolled or toured — welcomed back.</p>
+    </div>
+    <div class="sidebox" style="border-color:var(--alu);background:#F7F2F9">
+      <h4 style="color:var(--alu)">ALUMNI &amp; THE BRAG BOARD</h4>
+      <p class="s">They leave for good and build careers elsewhere</p>
+      <div class="chain">
+        <div>The Send-Off</div><div>The Brag Board</div><div>Alumni List &amp; Open Door</div>
+      </div>
+      <p class="out" style="color:var(--alu)">→ becomes 3RD PARTY ENDORSEMENT. The Inspirational arc, continuing after they leave.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="h">The single best metric in the system</div>
+    <p><b>Sponsor referral rate.</b> People do not put their own name behind a workplace they are quietly unhappy in. It is cheap to measure, impossible to game, and it moves before retention does.</p>
+  </div>
+</section>
+
+<!-- ================= FUNDAMENTALS ================= -->
+<section id="fundamentals">
+  <h2>The ten Core Fundamentals</h2>
+  <p class="lede">The standard itself. Each carries Level 101 / 201 / 301 tactics as checkbox “must do’s”, exactly as the membership fundamentals do.</p>
+  <div class="funds">
+    <div class="fund"><div class="n">1</div><div><h4>Team Members Inviting Team Members</h4><p>The team owns the roster. A formal Invitation, a named Sponsor, a priority screening track.</p></div></div>
+    <div class="fund"><div class="n">2</div><div><h4>Hiring &amp; Invitation Process</h4><p>Right team, right plan. Structured interviews scoring hospitality and professionalism explicitly.</p></div></div>
+    <div class="fund"><div class="n">3</div><div><h4>Sponsorship Culture</h4><p>Visible, celebrated, and protected — a Sponsor is never accountable for the person they invited.</p></div></div>
+    <div class="fund"><div class="n">4</div><div><h4>Operational Excellence</h4><p>Safety · Courtesy · Show · Efficiency. Show-Ready cards, pre-shift huddles, the daily walk.</p></div></div>
+    <div class="fund"><div class="n">5</div><div><h4>Retention &amp; Recognition</h4><p>Personal Pleasant Surprises for our own team. Hire anniversaries. The 30–60 Day Culture Check.</p></div></div>
+    <div class="fund new"><div class="n">6</div><div><h4>Club Leadership Team &amp; Council</h4><p>The team's own voice, on its own agenda, with every item answered. Plus PAUSE and the 1:1 cadence.</p></div></div>
+    <div class="fund"><div class="n">7</div><div><h4>Team Member Ambassador Committee</h4><p>A human anchor for every new starter — not a trainer, not a supervisor.</p></div></div>
+    <div class="fund new"><div class="n">8</div><div><h4>Growth &amp; Development Partnership</h4><p>Competent → Trusted → Multiplier → Leader. The named handoff into the Draft Board.</p></div></div>
+    <div class="fund new"><div class="n">9</div><div><h4>Pay, Benefits, Scheduling &amp; Value</h4><p>Market-benchmarked pay, published bands, schedule notice held in peak season, family accommodated.</p></div></div>
+    <div class="fund"><div class="n">10</div><div><h4>Employer of Choice in the Community</h4><p>Where the survey, Century Certified and any external certification live.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= LADDER ================= -->
+<section id="ladder">
+  <h2>The 101–401 ladder</h2>
+  <p class="lede">Century's own scoring language, adopted verbatim from the membership scorecard. Levels are observable states, not training courses — a club is at the level it can <i>demonstrate</i>.</p>
+  <div class="ladder">
+    <div class="rung">
+      <div class="lvl" style="background:#8C9A93"><b>101</b><span>AWARENESS</span></div>
+      <div class="body"><h4>Awareness &amp; Understanding</h4><p>We understand it and are beginning the journey. Education and communication have started; leadership has set expectations but systems are not yet routine.</p></div>
+      <div class="unlock"><div class="k">Unlocks</div><p>The Transactional arc. Without it, an invitation is extended into chaos and the promise breaks in week one.</p></div>
+    </div>
+    <div class="rung floor">
+      <div class="lvl" style="background:var(--green2)"><b>201</b><span>THE FLOOR</span></div>
+      <div class="body"><h4>Implementation &amp; Consistency</h4><p>We're doing it regularly and it's becoming routine. Formalised systems, clear roles, progress tracked and discussed, visible ownership from leaders and team members alike.</p></div>
+      <div class="unlock"><div class="k">Unlocks</div><p>The Relational arc — and this is the <b>certification floor</b>. All ten fundamentals must reach it.</p></div>
+    </div>
+    <div class="rung">
+      <div class="lvl" style="background:var(--green)"><b>301</b><span>EXCELLENCE</span></div>
+      <div class="body"><h4>Excellence &amp; Elevation</h4><p>We've mastered the process and continue to level up. High performance across all departments, consistent verified results, teams coaching others and improving the tools themselves.</p></div>
+      <div class="unlock"><div class="k">Unlocks</div><p>The Emotional arc. The hardest level for most clubs, and the one that actually drives retention.</p></div>
+    </div>
+    <div class="rung">
+      <div class="lvl" style="background:#6B3F86"><b>401</b><span>MASTERY</span></div>
+      <div class="body"><h4>Mastery &amp; Culture</h4><p>We live it, breathe it, teach it, and protect it. Sustained through leadership transitions, reinforced by peer accountability. The behaviour is automatic — “the way we do things here.”</p></div>
+      <div class="unlock"><div class="k">Unlocks</div><p>The Inspirational arc. The loop closes on its own and the culture survives the GM leaving.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFIED ================= -->
+<section id="certified">
+  <h2>Century Certified — internal recognition</h2>
+  <p class="lede">Binary. A club is Century Certified or it is not — no tiers, because a partial pass would tell a team member their department was the acceptable exception. Level of achievement is reported and celebrated either way.</p>
+
+  <div class="floorrule">
+    <div class="k">THE FLOOR RULE</div>
+    <p>Certification requires all ten Core Fundamentals at Level 201 or above — on both the Leadership and the Council scorecard. There is no averaging.</p>
+    <p class="n">A club at 401 on nine fundamentals and 101 on one is not certified. The people inside that one neglected fundamental are having a materially worse experience, and they are the ones who answer the survey honestly. Consistency is what a good workplace looks like, and what every credible external programme rewards.</p>
+  </div>
+
+  <div class="conds">
+    <div class="cond"><div class="n">1</div><h4>The Standard</h4><p>All ten fundamentals at 201+. No exceptions, no averaging.</p><div class="who">LEADERSHIP TEAM</div></div>
+    <div class="cond"><div class="n">2</div><h4>The Evidence</h4><p>An artefact you can put on a table, or a person a verifier can ask, for every level claimed.</p><div class="who">CLUB, OVER THE YEAR</div></div>
+    <div class="cond"><div class="n">3</div><h4>Two Voices</h4><p>Leadership and Council scorecards, with no fundamental more than one level apart.</p><div class="who">LEADERSHIP + COUNCIL</div></div>
+    <div class="cond"><div class="n">4</div><h4>The Team</h4><p>The anonymous survey, meeting six criteria on recency, participation and favourability.</p><div class="who">ALL TEAM MEMBERS</div></div>
+    <div class="cond"><div class="n">5</div><h4>Verification</h4><p>A half-day visit by a peer GM and the RVP, both signing.</p><div class="who">OUTSIDE THE CLUB</div></div>
+  </div>
+
+  <table class="crit">
+    <thead><tr><th>Condition 4 — the survey criteria</th><th>Threshold</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Recency</td><td>≤ 12 months</td><td>A survey older than a year describes a club that no longer exists</td></tr>
+      <tr><td>Participation — overall</td><td>≥ 70%</td><td>Below this, the result describes the people who felt like answering</td></tr>
+      <tr><td>Participation — frontline &amp; seasonal</td><td>≥ 60%</td><td>The hardest group to reach, and the group whose experience decides the result</td></tr>
+      <tr><td>Favourable — overall</td><td>≥ 60%</td><td>Deliberately below the ~64.5% Great Place To Work threshold — this is the step <i>before</i> external certification</td></tr>
+      <tr><td>Favourable — no section below</td><td>50%</td><td>The floor rule again. A club cannot pass on Pride while failing on Fairness</td></tr>
+      <tr><td>Closed the loop</td><td>Shared + one action delivered</td><td>A survey with no visible consequence guarantees a worse response rate next year</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <div class="h">Two standing rules</div>
+    <p><b>We never encourage the team to rate us highly.</b> Inflated data is worse than bad data, because it removes the only honest signal we have. Evidence of pressure disqualifies a club for that cycle.</p>
+    <p><b>If the Evidence File says one thing and six team members say another, the team members are right.</b> The verifiers choose who they speak to — not the GM — and no manager is in the room.</p>
+  </div>
+</section>
+
+<!-- ================= AWARD ================= -->
+<section id="award">
+  <h2>Best Place to Work — the annual award</h2>
+  <p class="lede">Century Certified is a standard any club can meet. Best Place to Work is recognition of the one to three clubs who did it best, presented at the annual Leadership Meeting.</p>
+  <div class="award">
+    <h3>Certified clubs only — certification is the entry ticket</h3>
+    <p class="s">Half the selection is arithmetic drawn from data the clubs already produce. The other half is a story the team tells about itself.</p>
+    <div class="wt">
+      <div><div class="p">25%</div><div class="l">Ladder position<br><span style="font-weight:400;color:#5F6B64">Council column</span></div></div>
+      <div><div class="p">25%</div><div class="l">Survey favourability</div></div>
+      <div><div class="p">20%</div><div class="l">Improvement<br><span style="font-weight:400;color:#5F6B64">vs last year</span></div></div>
+      <div><div class="p">15%</div><div class="l">Alignment<br><span style="font-weight:400;color:#5F6B64">leadership vs council</span></div></div>
+      <div><div class="p">15%</div><div class="l">Participation<br><span style="font-weight:400;color:#5F6B64">incl. seasonal</span></div></div>
+    </div>
+    <ul>
+      <li><b>Improvement carries a fifth of the weighting</b> so a club that travelled a long way can win — otherwise the same club wins every year and everyone else stops trying.</li>
+      <li><b>Shortlisted clubs submit one page written by the Team Member Council</b>, not the GM and not edited by them. What changed here this year? Tell us about one person. Why would you tell a friend to work here? The panel reads these last and they decide between clubs the arithmetic cannot separate.</li>
+      <li><b>The award belongs to the team.</b> Accepted at the Leadership Meeting by team members from the club — including one frontline and one seasonal — not by the GM alone.</li>
+      <li>The plaque goes in the back of house, where the team is, rather than the lobby, where the members are. A celebration at the club, on the company, scheduled so every shift can attend.</li>
+      <li><b>Announced to the team first</b> — before the Leadership Meeting and before anything is posted. The people who earned it should not find out from a slide.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= MEASUREMENT ================= -->
+<section id="measure">
+  <h2>How we know it is working</h2>
+  <p class="lede">Four tiers, kept separate. Leading indicators move in months; lagging indicators move in years. Confusing them is how good programmes get cancelled in a tight budget year.</p>
+  <div class="tiers">
+    <div class="tier"><div class="t">LEADING</div>
+      <div class="d"><b>Operational counts.</b> Sponsor referral rate · time-to-fill · check-in and Culture Check completion · recognition moments logged · Return List conversion</div>
+      <div class="c">Monthly · the only tier that moves in year one</div></div>
+    <div class="tier"><div class="t">DIAGNOSTIC</div>
+      <div class="d"><b>The dual scorecard + new-hire pulses.</b> Leadership and Council scoring the ten fundamentals independently, plus three-question anonymous pulses at day 7, 30 and 90</div>
+      <div class="c">Quarterly · the gap is the finding</div></div>
+    <div class="tier"><div class="t">TRUTH</div>
+      <div class="d"><b>Confidential Employee Survey.</b> 31 statements across leadership, manager quality, fairness and pay, pride, belonging and day-to-day experience</div>
+      <div class="c">Annual · the only instrument that counts for certification</div></div>
+    <div class="tier"><div class="t">LAGGING</div>
+      <div class="d"><b>Business outcomes.</b> Voluntary turnover · 90-day retention · internal promotion rate · conduct escalations · guest-satisfaction correlation</div>
+      <div class="c">Annual · trended over 2–3 years</div></div>
+  </div>
+  <div class="callout">
+    <div class="h">Why the scorecard is completed twice</div>
+    <p>A Membership Director scoring their own enrollment process has no real conflict. <b>Leaders scoring their own leadership behaviour do.</b> Level 201 asks whether managers coach rather than correct and whether favouritism is tolerated — nobody scores themselves honestly on that.</p>
+    <p>So the Leadership Team and the Team Member Council score the same ten fundamentals independently, neither seeing the other until both are done. The gap between the two columns is the early warning the anonymous survey would otherwise deliver six months later.</p>
+  </div>
+</section>
+
+<!-- ================= STANDARDS ================= -->
+<section id="standards">
+  <h2>The standards hierarchy</h2>
+  <p class="lede">Four vocabularies that leaders in the field read as competing systems. They are not competing — they operate at four different altitudes.</p>
+  <div class="std">
+    <div class="stdcard"><div class="alt">ALTITUDE 1 · WHY</div><h4>Purpose · Mission<br>Vision · Culture</h4><p>“To improve the lives of the people we serve.” Portfolio-wide, never property-specific. Opens every orientation.</p></div>
+    <div class="stdcard"><div class="alt">ALTITUDE 2 · WHAT</div><h4>Safety · Courtesy<br>Show · Efficiency</h4><p>The four Quality Standards, in priority order. Safety first, deliberately.</p></div>
+    <div class="stdcard"><div class="alt">ALTITUDE 3 · HOW IT FEELS</div><h4>Welcome · Comfortable<br>Important · Appreciated</h4><p>The Hospitality Test, applied before every interaction. All four, every time.</p></div>
+    <div class="stdcard"><div class="alt">ALTITUDE 4 · IN MY ROLE</div><h4>Show-Ready:<br>Look · Sound · Feel</h4><p>One laminated card per role, posted back-of-house. Property and role specific by design.</p></div>
+  </div>
+  <div class="chain2">Our <b>Purpose</b> says why we exist &nbsp;·&nbsp; the <b>Quality Standards</b> say what we uphold &nbsp;·&nbsp; the <b>Hospitality Test</b> says how it should feel &nbsp;·&nbsp; the <b>Show-Ready card</b> says what that means for you, in your role, on this shift.</div>
+</section>
+
+<!-- ================= STATUS ================= -->
+<section id="status">
+  <h2>Where we are</h2>
+  <div class="status">
+    <div class="sbox done">
+      <h4>BUILT AND READY FOR THE WORKING GROUP</h4>
+      <ul>
+        <li><b>Team Member “Core Fundamentals” of Employment</b> — 10 fundamentals, 101/201/301 tactics, two mission statements, the Seasonal Loop and the Alumni track</li>
+        <li><b>Core Fundamental Scorecard</b> — dual scoring with the gap flag, forced Club Focus ranking</li>
+        <li><b>Team Member Journey Map</b> — 21 stages, four arcs, plus the two side loops</li>
+        <li><b>Century Certified Program Guide</b> — five conditions, survey criteria, coaching, the visit, the award</li>
+        <li><b>The Evidence Guide</b> — what proves each level of each fundamental; curriculum and evaluation in one document</li>
+        <li><b>Certification Workbook</b> — readiness roll-up, evidence file, visit record, coaching plan, award shortlist</li>
+        <li><b>Team one-pager</b> — the break-room and Council version</li>
+      </ul>
+    </div>
+    <div class="sbox open">
+      <h4>OPEN — DECISIONS AND GAPS</h4>
+      <ul>
+        <li><b>Language.</b> Every document and the survey are English-only. Confirm the mix at each pilot club and translate <i>before</i> the baseline — an unreachable team member is a missing data point, not a neutral one.</li>
+        <li><b>Middle managers</b> have no dedicated treatment anywhere in the strategy, and they decide whether any of it happens on a Tuesday in August.</li>
+        <li><b>Referral incentive structure</b> — Finance sign-off blocks Fundamental 3.</li>
+        <li><b>Pilot club selection</b> and the calendar against Verrado's external survey run.</li>
+        <li><b>HR / counsel review</b> of the invitation language (scope note is in the document; not yet reviewed).</li>
+        <li><b>“Definition of a Team”</b> — adopt the proposed text or replace it.</li>
+        <li><b>Level 301 and 401 content</b> for the fundamentals that only carry 101/201 tactics today.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Century Golf Partners · People Strategy · The Invitation Loop V2.0 · Shared for review
+</footer>
+
+</div>
+</body>
+</html>
